@@ -11,6 +11,7 @@ use sdl2::event::Event;
 use sdl2::keyboard::Keycode;
 use sdl2::video::SwapInterval;
 use crate::engine::objects::object::GameObject;
+use crate::engine::scene::scene::Scene;
 
 pub struct Engine{
     renderer: Renderer,
@@ -22,7 +23,7 @@ pub struct Engine{
 
     last_frame: Instant,
     transform: Transform,
-    object_id: u64,
+    scene_id: u64,
 }
 
 impl Engine{
@@ -56,7 +57,7 @@ impl Engine{
             sdl,
             last_frame: Instant::now(),
             transform: Transform::new(),
-            object_id : 0
+            scene_id : 0
         })
     }
 
@@ -123,13 +124,13 @@ impl Engine{
         self.window.gl_swap_window();
     }
 
-    pub(crate) fn new_gameobject_id(&mut self) -> u64{
-        self.object_id += 1;
-        self.object_id
+    pub(crate) fn new_scene_id(&mut self) -> u64{
+        self.scene_id += 1;
+        self.scene_id
     }
 
-    pub(crate) fn new_gameobject(&mut self, name:&str) -> GameObject{
-        let id = self.new_gameobject_id();
-        GameObject::new(name, id)
+    pub(crate) fn new_scene(&mut self, name:&str) -> Scene{
+        let id = self.new_scene_id();
+        Scene::new(id, name)
     }
 }
