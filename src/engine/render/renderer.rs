@@ -4,8 +4,8 @@ use gl::types::GLsizei;
 use crate::math::transform::Transform;
 use super::shader::Program;
 
-
 const VERTEX_SIZE: usize = 7;
+
 pub struct Renderer {
     program: Program,
     vao: u32,
@@ -89,7 +89,7 @@ impl Renderer{
 
     pub(crate) fn render(&mut self, transform: &mut Transform){
         unsafe{
-            gl::ClearColor(0.0, 0.05, 0.08, 1.0);
+            gl::ClearColor(0.0, 0.0, 0.0, 1.0);
             gl::Clear(gl::COLOR_BUFFER_BIT);
             gl::UseProgram(self.program.id());
             gl::BindVertexArray(self.vao);
@@ -101,10 +101,17 @@ impl Renderer{
 }
 
 
-fn get_vertices() -> [f32; 21]{
+fn get_vertices() -> [f32; 42]{
     [
-        -0.5, -0.289, 0.0, 1.0, 0.0, 0.0, 0.5, 0.5, -0.289, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0, 0.577,
-        0.0, 0.0, 0.0, 1.0, 0.5,
+        // --- Premier triangle (bas-gauche, bas-droite, haut-droite) ---
+        -0.5, -0.5, 0.0,  1.0, 1.0, 1.0, 1.0, // Bas-gauche (Rouge)
+        0.5, -0.5, 0.0,  1.0, 0.0, 0.0, 1.0, // Bas-droite (Vert)
+        0.5,  0.5, 0.0,  1.0, 1.0, 1.0, 1.0, // Haut-droite (Bleu)
+
+        // --- Deuxième triangle (bas-gauche, haut-droite, haut-gauche) ---
+        -0.5, -0.5, 0.0,  1.0, 1.0, 1.0, 1.0, // Bas-gauche (Rouge)
+        0.5,  0.5, 0.0,  1.0, 1.0, 1.0, 1.0, // Haut-droite (Bleu)
+        -0.5,  0.5, 0.0,  1.0, 0.0, 0.0, 1.0, // Haut-gauche (Jaune)
     ]
 
 }

@@ -10,6 +10,7 @@ use crate::engine::render::renderer::Renderer;
 use sdl2::event::Event;
 use sdl2::keyboard::Keycode;
 use sdl2::video::SwapInterval;
+use crate::engine::objects::object::GameObject;
 
 pub struct Engine{
     renderer: Renderer,
@@ -21,6 +22,7 @@ pub struct Engine{
 
     last_frame: Instant,
     transform: Transform,
+    object_id: u64,
 }
 
 impl Engine{
@@ -53,7 +55,8 @@ impl Engine{
             video_subsystem,
             sdl,
             last_frame: Instant::now(),
-            transform: Transform::new()
+            transform: Transform::new(),
+            object_id : 0
         })
     }
 
@@ -111,12 +114,22 @@ impl Engine{
     }
     
     fn update(&mut self, delta_time:f32){
-        let rot = self.transform.rot + 90.0 * delta_time;
+        let rot = self.transform.rot + 10.0 * delta_time;
         self.transform.set_rotation(rot);
     }
     
     fn render(&mut self){
         self.renderer.render(&mut self.transform);
         self.window.gl_swap_window();
+    }
+
+    pub(crate) fn new_gameobject_id(&mut self) -> u64{
+        self.object_id += 1;
+        self.object_id
+    }
+
+    pub(crate) fn new_gameobject(&mut self, name:&str) -> GameObject{
+        let id = self.new_gameobject_id();
+        GameObject::new(name, id)
     }
 }
