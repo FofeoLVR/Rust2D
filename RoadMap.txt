@@ -1,0 +1,104 @@
+1. Système de composants
+- Finaliser Component
+- Améliorer get_component() et add_component()
+- Compléter GameObject
+- Gestion des composants
+2. Système de scènes
+- Création et suppression de GameObjects
+- Recherche d'objets
+- Gestion des scènes
+- Intégration des scènes dans Engine
+3. Mathématiques 3D
+- Vec3
+- Mat4
+- Transformations 3D
+- Rotations et quaternions
+- Espaces local et global
+4. Moteur de rendu 3D
+- Projection perspective
+- Caméra 3D
+- Depth Buffer
+- Mesh 3D
+- Vertex Buffer et Index Buffer
+- Face Culling
+5. Système de textures et d'images
+- Chargement PNG/JPG
+- Texture GPU
+- UV Mapping
+- Materials
+- Texture Manager
+- Sprites 2D dans l'environnement 3D
+6. Chargement de modèles 3D
+- Import OBJ
+- Import glTF
+- Gestion des modèles complexes
+- Matériaux multiples
+- Asset Manager
+7. Système de rendu avancé
+- Normales
+- Lumières directionnelles
+- Point Lights
+- Spot Lights
+- Ombres dynamiques
+- Transparence
+- Framebuffers
+- Post-processing
+8. Système physique
+- Rigidbody
+- Gravité
+- Collision Shapes
+- Détection de collisions
+- Résolution des collisions
+- Raycasting
+- Physics Update indépendant du rendu
+9. Système d'animation
+- Animation des transformations
+- Animation de modèles 3D
+- Squelettes
+- Animation articulée
+- Système de particules
+- Effets visuels
+10. Gestion des entrées et du gameplay
+- Input Manager
+- Gestion clavier et souris
+- Système d'événements
+- Scripts attachés aux GameObjects
+- Cycle de vie des composants
+11. Système audio
+- Chargement audio
+- Lecture et gestion des sons
+- Musique
+- Audio spatial 3D
+12. Interface utilisateur
+- UI 2D
+- Boutons et interactions
+- Texte
+- Images et icônes
+- Interface intégrée à la scène
+13. Gestion des ressources
+- Chargement asynchrone
+- Cache des ressources
+- Gestion mémoire
+- Références partagées
+- Libération des ressources
+14. Éditeur de scènes
+- Hiérarchie des GameObjects
+- Inspecteur des composants
+- Vue 3D
+- Gizmos
+- Manipulation des transformations
+- Gestion des assets
+15. Outils de développement
+- Console
+- Debugger
+- Profiler CPU/GPU
+- Statistiques de rendu
+- Gestion des erreurs
+- Système de sauvegarde des projets
+16. Optimisation et finalisation
+- Optimisation du rendu
+- Optimisation mémoire
+- Multi-threading
+- Tests automatisés
+- Documentation
+- Build et distribution du moteur
