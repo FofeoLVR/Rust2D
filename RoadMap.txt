@@ -1,104 +1,167 @@
 1. Système de composants
-- Finaliser Component
-- Améliorer get_component() et add_component()
-- Compléter GameObject
-- Gestion des composants
+- [ ] Finaliser l'enum Component.
+- [ ] Créer un système d'identification des types de composants.
+- [ ] Finaliser add_component().
+- [ ] Finaliser get_component().
+- [ ] Ajouter la suppression de composants.
+- [ ] Empêcher les composants en double.
+- [ ] Ajouter les accesseurs nécessaires à GameObject.
+- [ ] Organiser les responsabilités de Transform, GameObject et Component.
+- [ ] Écrire les premiers tests unitaires.
+Résultat : pouvoir créer des objets et leur attribuer des composants de manière fiable.
 2. Système de scènes
-- Création et suppression de GameObjects
-- Recherche d'objets
-- Gestion des scènes
-- Intégration des scènes dans Engine
-3. Mathématiques 3D
-- Vec3
-- Mat4
-- Transformations 3D
-- Rotations et quaternions
-- Espaces local et global
-4. Moteur de rendu 3D
-- Projection perspective
-- Caméra 3D
-- Depth Buffer
-- Mesh 3D
-- Vertex Buffer et Index Buffer
-- Face Culling
-5. Système de textures et d'images
-- Chargement PNG/JPG
-- Texture GPU
-- UV Mapping
-- Materials
-- Texture Manager
-- Sprites 2D dans l'environnement 3D
-6. Chargement de modèles 3D
-- Import OBJ
-- Import glTF
-- Gestion des modèles complexes
-- Matériaux multiples
-- Asset Manager
-7. Système de rendu avancé
-- Normales
-- Lumières directionnelles
-- Point Lights
-- Spot Lights
-- Ombres dynamiques
-- Transparence
-- Framebuffers
-- Post-processing
-8. Système physique
-- Rigidbody
-- Gravité
-- Collision Shapes
-- Détection de collisions
-- Résolution des collisions
-- Raycasting
-- Physics Update indépendant du rendu
-9. Système d'animation
-- Animation des transformations
-- Animation de modèles 3D
-- Squelettes
-- Animation articulée
-- Système de particules
-- Effets visuels
-10. Gestion des entrées et du gameplay
-- Input Manager
-- Gestion clavier et souris
-- Système d'événements
-- Scripts attachés aux GameObjects
-- Cycle de vie des composants
-11. Système audio
-- Chargement audio
-- Lecture et gestion des sons
-- Musique
-- Audio spatial 3D
-12. Interface utilisateur
-- UI 2D
-- Boutons et interactions
-- Texte
-- Images et icônes
-- Interface intégrée à la scène
-13. Gestion des ressources
-- Chargement asynchrone
-- Cache des ressources
-- Gestion mémoire
-- Références partagées
-- Libération des ressources
-14. Éditeur de scènes
-- Hiérarchie des GameObjects
-- Inspecteur des composants
-- Vue 3D
-- Gizmos
-- Manipulation des transformations
-- Gestion des assets
-15. Outils de développement
-- Console
-- Debugger
-- Profiler CPU/GPU
-- Statistiques de rendu
-- Gestion des erreurs
-- Système de sauvegarde des projets
-16. Optimisation et finalisation
-- Optimisation du rendu
-- Optimisation mémoire
-- Multi-threading
-- Tests automatisés
-- Documentation
-- Build et distribution du moteur
+- [ ] Finaliser la structure Scene.
+- [ ] Créer des GameObjects dans une scène.
+- [ ] Supprimer des GameObjects.
+- [ ] Rechercher un GameObject par ID.
+- [ ] Rechercher un GameObject par nom.
+- [ ] Gérer les identifiants uniques.
+- [ ] Ajouter une scène active dans Engine.
+- [ ] Permettre de créer et changer de scène.
+- [ ] Tester la gestion de plusieurs scènes.
+Résultat : pouvoir construire et gérer des scènes contenant plusieurs objets.
+3. Game Loop et Delta Time
+- [ ] Finaliser la boucle principale du moteur.
+- [ ] Séparer les événements, l'update et le rendu.
+- [ ] Calculer correctement le delta_time.
+- [ ] Ajouter un système de mise à jour fixe (Fixed Update).
+- [ ] Séparer la fréquence physique de la fréquence de rendu.
+- [ ] Gérer correctement la fermeture du moteur.
+- [ ] Ajouter une gestion du FPS.
+- [ ] Tester la stabilité de la boucle.
+Résultat : disposer d'un cycle de fonctionnement fiable et indépendant de la fréquence d'affichage.
+4. Input Manager
+- [ ] Centraliser la gestion des événements SDL2.
+- [ ] Détecter les touches pressées.
+- [ ] Détecter les touches relâchées.
+- [ ] Détecter les touches maintenues.
+- [ ] Gérer les clics de souris.
+- [ ] Récupérer la position de la souris.
+- [ ] Gérer les mouvements de souris.
+- [ ] Créer un système d'actions personnalisables.
+- [ ] Permettre aux systèmes du moteur d'accéder aux entrées.
+Résultat : pouvoir contrôler les objets et tester les fonctionnalités sans dépendre directement de SDL2 dans chaque système.
+5. Système de Mesh
+- [ ] Finaliser la structure Mesh.
+- [ ] Définir la structure des vertices.
+- [ ] Gérer les positions.
+- [ ] Gérer les couleurs.
+- [ ] Préparer les coordonnées UV.
+- [ ] Gérer les indices.
+- [ ] Créer un système de Vertex Buffer Objects (VBO).
+- [ ] Créer un système de Vertex Array Objects (VAO).
+- [ ] Créer un système d'Index Buffer Objects (EBO).
+- [ ] Créer des Mesh prédéfinis : Quad, Triangle, etc.
+- [ ] Gérer la création et la destruction des buffers.
+Résultat : pouvoir construire et stocker des géométries réutilisables.
+6. Rendu des objets
+- [ ] Finaliser l'intégration de MeshRenderer.
+- [ ] Associer un Mesh à un GameObject.
+- [ ] Récupérer les Transform de chaque objet.
+- [ ] Calculer les matrices de transformation.
+- [ ] Adapter le Renderer pour gérer plusieurs objets.
+- [ ] Gérer plusieurs MeshRenderer dans une scène.
+- [ ] Séparer les responsabilités entre Renderer, Mesh et MeshRenderer.
+- [ ] Optimiser les appels de rendu lorsque nécessaire.
+- [ ] Tester l'affichage de plusieurs objets simultanément.
+Résultat : afficher tous les GameObjects possédant un MeshRenderer dans une scène.
+7. Textures et sprites
+- [ ] Ajouter une bibliothèque de chargement d'images.
+- [ ] Charger des fichiers PNG et JPG.
+- [ ] Créer une structure Texture.
+- [ ] Envoyer les textures vers le GPU.
+- [ ] Gérer les paramètres de filtrage.
+- [ ] Gérer les paramètres de répétition.
+- [ ] Utiliser les coordonnées UV.
+- [ ] Créer un système de Material.
+- [ ] Associer des textures aux MeshRenderer.
+- [ ] Afficher des sprites sur des Quads.
+- [ ] Gérer la transparence.
+- [ ] Tester plusieurs textures dans une même scène.
+Résultat : afficher des images et des sprites dans le moteur.
+8. Caméra 2D
+- [ ] Créer une structure Camera.
+- [ ] Gérer la position de la caméra.
+- [ ] Gérer la rotation.
+- [ ] Gérer le zoom.
+- [ ] Implémenter une projection orthographique.
+- [ ] Gérer le déplacement de la caméra.
+- [ ] Ajouter une caméra active par scène.
+- [ ] Gérer les dimensions de la fenêtre et le redimensionnement.
+- [ ] Tester plusieurs objets avec une caméra mobile.
+Résultat : pouvoir explorer une scène 2D plus grande que la fenêtre.
+9. Physique 2D
+- [ ] Finaliser le composant Rigidbody.
+- [ ] Gérer la vitesse et l'accélération.
+- [ ] Implémenter la gravité.
+- [ ] Gérer la masse.
+- [ ] Ajouter les forces.
+- [ ] Créer des formes de collision.
+- [ ] Implémenter la détection de collisions.
+- [ ] Implémenter la résolution des collisions.
+- [ ] Gérer les collisions entre plusieurs objets.
+- [ ] Ajouter les collisions statiques et dynamiques.
+- [ ] Implémenter le Raycasting.
+- [ ] Séparer la physique du rendu avec le Fixed Update.
+Résultat : simuler des objets physiques dans un environnement 2D.
+10. Animation 2D
+- [ ] Créer un système d'animation.
+- [ ] Animer les Transform.
+- [ ] Gérer les animations avec des durées.
+- [ ] Implémenter les Sprite Sheets.
+- [ ] Découper les sprites en frames.
+- [ ] Gérer la vitesse d'animation.
+- [ ] Gérer les animations en boucle.
+- [ ] Ajouter les transitions entre animations.
+- [ ] Permettre de contrôler les animations depuis les composants.
+Résultat : animer des objets et des personnages avec des sprites.
+11. Asset Manager
+- [ ] Créer un système centralisé de gestion des ressources.
+- [ ] Charger et enregistrer les textures.
+- [ ] Charger et enregistrer les Mesh.
+- [ ] Charger et enregistrer les Materials.
+- [ ] Éviter de charger plusieurs fois la même ressource.
+- [ ] Mettre en place un système de cache.
+- [ ] Gérer les références aux ressources.
+- [ ] Gérer la libération des ressources inutilisées.
+- [ ] Centraliser les erreurs de chargement.
+Résultat : gérer efficacement les ressources du moteur.
+12. Outils et débogage
+- [ ] Ajouter une console de débogage.
+- [ ] Afficher les FPS.
+- [ ] Afficher le nombre de Draw Calls.
+- [ ] Afficher le nombre de GameObjects.
+- [ ] Afficher les informations de mémoire.
+- [ ] Ajouter un système de Debug Draw.
+- [ ] Visualiser les zones de collision.
+- [ ] Visualiser les Rigidbody.
+- [ ] Ajouter des outils de diagnostic du Renderer.
+- [ ] Améliorer les messages d'erreur.
+Résultat : pouvoir comprendre et diagnostiquer le comportement du moteur.
+13. Optimisation, tests et documentation
+- [ ] Optimiser les allocations mémoire.
+- [ ] Réduire les appels de rendu inutiles.
+- [ ] Optimiser le chargement des ressources.
+- [ ] Étudier le batching des Mesh.
+- [ ] Améliorer la gestion des buffers.
+- [ ] Ajouter des tests unitaires aux différents modules.
+- [ ] Ajouter des tests d'intégration.
+- [ ] Corriger les bugs identifiés.
+- [ ] Documenter les structures et les API publiques.
+- [ ] Documenter l'architecture du moteur.
+- [ ] Préparer une première version stable.
+Résultat : disposer d'un moteur 2D stable, documenté et utilisable pour développer des jeux.
+
+Jalons du projet
+Jalon	Fonctionnalité obtenue
+M1	Objets et composants fonctionnels
+M2	Gestion des scènes
+M3	Boucle moteur et Input
+M4	Rendu de plusieurs Mesh
+M5	Textures et sprites
+M6	Caméra 2D
+M7	Physique 2D
+M8	Animations
+M9	Gestion complète des ressources
+M10	Outils de débogage
+M11	Première version stable
