@@ -2,10 +2,16 @@ use std::fmt::Display;
 use crate::engine::objects::components::MeshRenderer::MeshRenderer;
 use crate::engine::objects::components::rigidbody::Rigidbody;
 use crate::math::transform::Transform;
+use std::any::TypeId;
+
 
 pub enum Component{
     MeshRenderer(MeshRenderer),
     Rigidbody(Rigidbody),
+}
+
+pub trait ComponentTrait: 'static{
+    
 }
 
 impl Component {
