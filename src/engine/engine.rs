@@ -24,6 +24,7 @@ pub struct Engine{
     last_frame: Instant,
     transform: Transform,
     scene_id: u64,
+    scenes: Vec<Scene>
 }
 
 impl Engine{
@@ -57,7 +58,8 @@ impl Engine{
             sdl,
             last_frame: Instant::now(),
             transform: Transform::new(),
-            scene_id : 0
+            scene_id : 0,
+            scenes: Vec::new()
         })
     }
 
@@ -129,8 +131,10 @@ impl Engine{
         self.scene_id
     }
 
-    pub(crate) fn new_scene(&mut self, name:&str) -> Scene{
+    pub(crate) fn new_scene(&mut self, name:&str){
         let id = self.new_scene_id();
-        Scene::new(id, name)
+        let scene = Scene::new(id, name);
+        self.scenes.push(scene);
+
     }
 }
