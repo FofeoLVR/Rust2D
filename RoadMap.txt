@@ -1,10 +1,10 @@
 1. Système de composants
 - [ ] Finaliser l'enum Component.
-- [ ] Créer un système d'identification des types de composants.
+- [X] Créer un système d'identification des types de composants.
 - [ ] Finaliser add_component().
 - [ ] Finaliser get_component().
 - [ ] Ajouter la suppression de composants.
-- [ ] Empêcher les composants en double.
+- [X] Empêcher les composants en double.
 - [ ] Ajouter les accesseurs nécessaires à GameObject.
 - [ ] Organiser les responsabilités de Transform, GameObject et Component.
 - [ ] Écrire les premiers tests unitaires.
