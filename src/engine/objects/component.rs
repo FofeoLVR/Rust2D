@@ -29,6 +29,16 @@ impl Component {
             Component::MeshRenderer(_) => TypeId::of::<MeshRenderer>(),
         }
     }
+    pub(crate) fn as_any(&self) -> &dyn Any{
+        match self{
+            Component::Rigidbody(rigidbody) =>{
+                rigidbody.as_any()
+            }
+            Component::MeshRenderer(mesh_renderer) =>{
+                mesh_renderer.as_any()
+            }
+        }
+    }
 }
 
 impl Display for Component {

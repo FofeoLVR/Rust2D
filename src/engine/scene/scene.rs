@@ -1,3 +1,4 @@
+use std::fmt::Display;
 use crate::engine::objects::object::GameObject;
 
 pub struct Scene{
@@ -25,5 +26,15 @@ impl Scene{
         self.game_objects.push(obj);
 
         self.game_objects.last_mut().unwrap()
+    }
+
+    pub (crate) fn id(&self) -> String{
+        self.id.to_string()
+    }
+}
+
+impl Display for Scene {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.name)
     }
 }

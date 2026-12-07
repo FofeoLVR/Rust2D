@@ -1,5 +1,5 @@
-use std::fmt::format;
-use crate::engine::objects::component::Component;
+use std::fmt::{format, Display, write};
+use crate::engine::objects::component::{Component, ComponentTrait};
 use crate::math::transform::Transform;
 
 pub struct  GameObject {
@@ -26,14 +26,19 @@ impl GameObject {
         }
     }
 
-    pub(crate) fn get_component(&self, component: Component) -> Result<&Component, String>{
-        for i in self.components.iter() {
-            if i.is_same_type(&component){
-                return Ok(i);
+    pub(crate) fn get_component<T: ComponentTrait>(&self) -> Option<&T>{
+        for component in self.components.iter(){
+            match component.as_any().downcast_ref::<T>() {
+                Some(value) => return Some(value),
+                None => continue
             }
-
         }
+        None
+    }
+}
 
-        Err(format!("Component {} not found in {}", component, self.name))
+impl Display for GameObject {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.name)
     }
 }

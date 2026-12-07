@@ -24,7 +24,7 @@ pub struct Engine{
     last_frame: Instant,
     transform: Transform,
     scene_id: u64,
-    scenes: Vec<Scene>
+    pub scenes: Vec<Scene>
 }
 
 impl Engine{
@@ -131,10 +131,19 @@ impl Engine{
         self.scene_id
     }
 
-    pub(crate) fn new_scene(&mut self, name:&str){
+    pub(crate) fn new_scene(&mut self, name:&str) -> u64{
         let id = self.new_scene_id();
         let scene = Scene::new(id, name);
         self.scenes.push(scene);
+        id
 
+    }
+
+    pub (crate) fn get_scene(&mut self, id:u64)-> &mut Scene{
+        let id_ = id as usize;
+        match self.scenes.get_mut(id_){
+            Some(s) => return s,
+            None => panic!("Scene with id {} does not exist", id)
+        }
     }
 }
