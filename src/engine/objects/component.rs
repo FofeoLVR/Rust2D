@@ -2,7 +2,7 @@ use std::fmt::Display;
 use crate::engine::objects::components::MeshRenderer::MeshRenderer;
 use crate::engine::objects::components::rigidbody::Rigidbody;
 use crate::math::transform::Transform;
-use std::any::TypeId;
+use std::any::{Any, TypeId};
 
 
 pub enum Component{
@@ -10,7 +10,7 @@ pub enum Component{
     Rigidbody(Rigidbody),
 }
 
-pub trait ComponentTrait: 'static{
+pub trait ComponentTrait: Any{
     
 }
 
@@ -21,6 +21,13 @@ impl Component {
             (Component::Rigidbody(_), Component::Rigidbody(_))
                 | (Component::MeshRenderer(_), Component::MeshRenderer(_))
         )
+    }
+
+    pub(crate) fn get_type_id(&self) -> TypeId{
+        match self {
+            Component::Rigidbody(_) => TypeId::of::<Rigidbody>(),
+            Component::MeshRenderer(_) => TypeId::of::<MeshRenderer>(),
+        }
     }
 }
 

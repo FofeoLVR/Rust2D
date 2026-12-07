@@ -15,7 +15,7 @@ fn main() {
 
     engine.run();
     engine.new_scene("Exemple Scene");
-s
+
 }
 
 
