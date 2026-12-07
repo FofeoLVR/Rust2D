@@ -11,7 +11,7 @@ pub enum Component{
 }
 
 pub trait ComponentTrait: Any{
-    
+    fn as_any(&self) ->&dyn Any;
 }
 
 impl Component {
