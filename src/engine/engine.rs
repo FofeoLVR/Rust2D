@@ -140,7 +140,7 @@ impl Engine{
     }
 
     pub (crate) fn get_scene(&mut self, id:u64)-> &mut Scene{
-        let id_ = id as usize;
+        let id_ = id as usize -1;
         match self.scenes.get_mut(id_){
             Some(s) => return s,
             None => panic!("Scene with id {} does not exist", id)

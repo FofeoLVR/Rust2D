@@ -20,10 +20,14 @@ impl GameObject {
         }
     }
 
-    pub(crate) fn add_component(&mut self, component: Component) {
-        if !self.components.iter().any(|c| c.is_same_type(&component)) {
-            self.components.push(component);
+    pub(crate) fn add_component<T: ComponentTrait>(&mut self){
+        let c = T::create();
+        for i in self.components.iter(){
+            if i.get_type_id() == std::any::TypeId::of::<T>(){
+                return;
+            }
         }
+        self.components.push(c);
     }
 
     pub(crate) fn get_component<T: ComponentTrait>(&self) -> Option<&T>{
@@ -33,6 +37,7 @@ impl GameObject {
                 None => continue
             }
         }
+        println!("component {} not found on GameObject {}", std::any::type_name::<T>(), self);
         None
     }
 }
