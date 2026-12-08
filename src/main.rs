@@ -26,7 +26,9 @@ fn main() {
     let gb = scene.create_gameobject("xxx");
     println!("{}",gb );
     gb.add_component::<Rigidbody>();
-    let rb = gb.get_component::<MeshRenderer>();
+    let m = gb.get_component::<MeshRenderer>();
+    let rb = gb.get_component::<Rigidbody>();
+    
     
 
 }
