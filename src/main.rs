@@ -28,6 +28,7 @@ fn main() {
     gb.add_component::<Rigidbody>();
     let m = gb.get_component::<MeshRenderer>();
     let rb = gb.get_component::<Rigidbody>();
+    engine.run();
     
     
 

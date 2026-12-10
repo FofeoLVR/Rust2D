@@ -1,17 +1,17 @@
 1. Système de composants
 - [ ] Finaliser l'enum Component.
-- [X] Créer un système d'identification des types de composants.
-- [X] Finaliser add_component().
+- [x] Créer un système d'identification des types de composants.
+- [x] Finaliser add_component().
 - [x] Finaliser get_component().
 - [ ] Ajouter la suppression de composants.
-- [X] Empêcher les composants en double.
+- [x] Empêcher les composants en double.
 - [ ] Ajouter les accesseurs nécessaires à GameObject.
 - [ ] Organiser les responsabilités de Transform, GameObject et Component.
-- [ ] Écrire les premiers tests unitaires.
+- [x] Écrire les premiers tests unitaires.
 Résultat : pouvoir créer des objets et leur attribuer des composants de manière fiable.
 2. Système de scènes
 - [ ] Finaliser la structure Scene.
-- [X] Créer des GameObjects dans une scène.
+- [x] Créer des GameObjects dans une scène.
 - [ ] Supprimer des GameObjects.
 - [ ] Rechercher un GameObject par ID.
 - [ ] Rechercher un GameObject par nom.

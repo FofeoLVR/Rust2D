@@ -2,6 +2,7 @@ use std::fmt::{format, Display, write};
 use crate::engine::objects::component::{Component, ComponentTrait};
 use crate::math::transform::Transform;
 
+
 pub struct  GameObject {
     id: u64,
     name: String,
@@ -24,6 +25,8 @@ impl GameObject {
         let c = T::create();
         for i in self.components.iter(){
             if i.get_type_id() == std::any::TypeId::of::<T>(){
+                
+                println!("Error, cannot add multiple component {} on GameObject {} ", {c}, self);
                 return;
             }
         }
@@ -47,3 +50,35 @@ impl Display for GameObject {
         write!(f, "{}", self.name)
     }
 }
+
+
+
+#[cfg(test)]
+mod tests {
+    use crate::engine::objects::component::Component::Rigidbody;
+    use super::*;
+    #[test]
+    fn test() {
+        let mut game_object = GameObject::new("Test", 1);
+        {
+            game_object.add_component::<crate::engine::objects::components::rigidbody::Rigidbody>();
+            let rb = game_object.get_component::<crate::engine::objects::components::rigidbody::Rigidbody>();
+            assert!(rb.is_some());
+        }
+
+        {
+            game_object.add_component::<crate::engine::objects::components::rigidbody::Rigidbody>();
+            assert_eq!(game_object.components.len(), 1);
+        }
+
+
+        {
+            let mr = game_object.get_component::<crate::engine::objects::components::MeshRenderer::MeshRenderer>();
+
+
+            assert!(mr.is_none());
+        }
+    }
+}
+
+
