@@ -22,6 +22,8 @@ impl GameObject {
     }
 
     pub(crate) fn add_component<T: ComponentTrait>(&mut self){
+        T::data().owner = self;
+        T::data().go_index = self.components.len();
         let c = T::create();
         for i in self.components.iter(){
             if i.get_type_id() == std::any::TypeId::of::<T>(){
@@ -30,6 +32,7 @@ impl GameObject {
                 return;
             }
         }
+
         self.components.push(c);
     }
 
@@ -42,6 +45,11 @@ impl GameObject {
         }
         println!("component {} not found on GameObject {}", std::any::type_name::<T>(), self);
         None
+    }
+
+    pub(crate) fn remove_component<T: ComponentTrait>(&self){
+
+
     }
 }
 

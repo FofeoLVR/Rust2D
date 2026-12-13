@@ -3,16 +3,23 @@ use crate::engine::objects::components::MeshRenderer::MeshRenderer;
 use crate::engine::objects::components::rigidbody::Rigidbody;
 use crate::math::transform::Transform;
 use std::any::{Any, TypeId};
-
+use crate::engine::objects::object::GameObject;
 
 pub enum Component{
     MeshRenderer(MeshRenderer),
     Rigidbody(Rigidbody),
 }
 
+pub struct ComponentData{
+    pub go_index:u64,
+    pub owner:GameObject
+}
+
 pub trait ComponentTrait: Any{
     fn as_any(&self) ->&dyn Any;
     fn create() -> Component;
+    fn data(&self) -> &ComponentData;
+
     
 }
 
@@ -41,6 +48,9 @@ impl Component {
             }
         }
     }
+
+
+
 }
 
 impl Display for Component {
